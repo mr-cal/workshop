@@ -28,6 +28,8 @@ execute: |
   sed -i "s/22\.04/24.04/g" workshop.yaml
   sed -i "s/jammy/noble/g" workshop.yaml
   workshop_exec --project "$PROJECT/hotfix" launch
+  workshop_exec --project "$PROJECT/hotfix" exec dev -- bash -c 'cat /project/.git'
+  workshop_exec --project "$PROJECT/hotfix" exec dev -- git status
   sleep 1
   git commit -am "solve problem with hotfix"
   cd $PROJECT/original/
